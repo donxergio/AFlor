@@ -31,7 +31,7 @@
   - [x] `seloFarolImg`: imagen del sello *O Farol* (`assets/img/selo-o-farol.webp` y `.png` con fondo transparente) integrada en `dia-de-doar.html` y `config.js`.
   - [x] `bolsaImg`: fotos de brindes de *Doação Semente* (`brinde-tapete-kapazi`, `brinde-ecobag-jardim`, `brinde-pao-tie-paes`, `brinde-gamma-musical`, `vizinho-empanadas-alejandro` y `brinde-amarelinha`) integradas en `dia-de-doar.html` y `config.js`.
   - [ ] `postDoacaoSementeUrl`: pegar el enlace al post de Instagram donde se etiqueta a 5 personas (si vuelve a usarse).
-  - [x] `aflorometro.valorAtual` (`770`) y `aflorometro.atualizadoEm` (`'25/11/2026'`): actualizar conforme avance la recaudación.
+  - [x] `aflorometro.valorAtual` (`3065`) y `aflorometro.atualizadoEm` (`'29/11/2026'`): actualizar conforme avance la recaudación.
   - [x] `embaixadores`: **Taísa Rodrigues** y **Andréia Baldissera** ya integradas con foto, depoimento, bio y contactos.
   - [ ] `patrocinadores` (ya incluidas **LASE do Brasil**, **Jardim Waldorf Ciranda**, **Tiê Pães Artesanais**, **Gamma Musical**, **Centro de Habilidades Amarelinha** y **APTOM Imóveis** en `dia-de-doar.html`), `parcerias` (ya incluidas **Sarah Pinnow / Felici Granola e Poesia** y **Luana Pereira** con foto e Instagram `@lp_fisiodomiciliar` en `dia-de-doar.html`) y `vizinhos` (ya incluida **Alejandro Empanadas Argentinas** en `dia-de-doar.html`): añadir logos, declaraciones de apoyo y contactos conforme se sumen más empresas.
 - [x] **Fecha confirmada:** 1 de diciembre de 2026 (primera terça-feira tras la Black Friday, según el material oficial).
