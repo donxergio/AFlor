@@ -133,8 +133,8 @@
        *   marcos       → os 5 marcos oficiais da campanha.
        */
       aflorometro: {
-        valorAtual: 3065,
-        atualizadoEm: '29/11/2026',
+        valorAtual: 9729,
+        atualizadoEm: '02/12/2026',
         marcos: [
           { valor: 42463.85, descricao: '6 meses de Projeto Raízes do Aprender' },
           { valor: 74927.70, descricao: '1 ano de Projeto Raízes do Aprender' },
