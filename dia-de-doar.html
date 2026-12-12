@@ -40,10 +40,10 @@
   <link rel="preload" href="assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito-var.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
-  <script src="assets/js/config.js?v=9" defer></script>
-  <script src="assets/js/main.js?v=6" defer></script>
-  <script src="assets/js/form.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <script src="assets/js/config.js?v=10" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/form.js?v=7" defer></script>
 </head>
 
 <body>
@@ -219,7 +219,7 @@
           <li><a href="./#contato">Contato</a></li>
         </ul>
         <a class="btn btn--sm btn--doar" href="dia-de-doar.html" id="nav-dia-de-doar" aria-current="page"
-          data-dia-de-doar hidden>
+          data-dia-de-doar>
           <svg aria-hidden="true">
             <use href="#i-gift" />
           </svg>Dia de Doar
@@ -367,7 +367,7 @@
             <div class="ddd-raizes-cta" data-dia-de-doar hidden>
               <p class="ddd-raizes-cta__title">Veja como você pode participar e tornar esse projeto vivo em 2027!</p>
               <div class="hero__ctas">
-                <a class="btn" href="#pix" id="cta-ddd-pix">
+                <a class="btn" href="#pix" data-ddd-modal-open id="cta-ddd-pix">
                   <svg aria-hidden="true">
                     <use href="#i-qr" />
                   </svg>
@@ -1882,7 +1882,7 @@
       <strong class="aflorometro-bar__val" data-aflorometro-valor>R$ 9.824,00</strong>
       <span class="aflorometro-bar__next" data-aflorometro-proximo>Meta 1: R$ 42.463,85</span>
     </a>
-    <a class="btn btn--sm btn--doar" href="#pix" id="cta-barra-doar">Doar PIX</a>
+    <a class="btn btn--sm btn--doar" href="#pix" data-ddd-modal-open id="cta-barra-doar">Doar PIX</a>
   </aside>
 
   <a class="wa-float" href="https://wa.me/5547988916765" target="_blank" rel="noopener noreferrer" data-wa-link
@@ -1921,7 +1921,7 @@
 
       <div class="pix-key ddd-modal__key" data-pix-chave hidden>
         <span>Chave PIX (CNPJ):</span>
-        <code data-pix-chave-valor></code>
+        <code data-pix-chave-valor>58.981.530/0001-48</code>
         <button type="button" class="btn btn--ghost btn--sm" data-pix-copiar id="btn-copiar-pix-modal">Copiar
           chave</button>
       </div>

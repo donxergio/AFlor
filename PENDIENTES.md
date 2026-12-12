@@ -36,7 +36,9 @@
   - [ ] `patrocinadores` (ya incluidas **LASE do Brasil**, **Jardim Waldorf Ciranda**, **Tiê Pães Artesanais**, **Gamma Musical**, **Centro de Habilidades Amarelinha**, **APTOM Imóveis** y **Agência Lindth** en `dia-de-doar.html`), `parcerias` (ya incluidas **Sarah Pinnow / Felici Granola e Poesia** y **Luana Pereira** con foto e Instagram `@lp_fisiodomiciliar` en `dia-de-doar.html`) y `vizinhos` (ya incluida **Alejandro Empanadas Argentinas** en `dia-de-doar.html`): añadir logos, declaraciones de apoyo y contactos conforme se sumen más empresas.
 - [x] **Fecha confirmada:** 1 de diciembre de 2026 (primera terça-feira tras la Black Friday, según el material oficial).
 - [ ] **Confirmar la descripción del PL de Joinville** (tarjeta "Joinville também doa"); el PDF todavía no se ha leído.
-- Fin automático: el botón, la tarjeta y el enlace del pie desaparecen el 06/12/2026 a las 00:00 (`diaDeDoar.encerraEm`). Para probarlo, añade `?simular=encerrado` a la URL.
+- **Sin cierre automático (WEB-038):** `diaDeDoar.encerraEm` quedó vacío (`''`) en `assets/js/config.js` para mantener visible el enlace en el menú (`#nav-dia-de-doar`) y la página activa con PIX y formulario (sigue siendo posible probar el estado cerrado con `?simular=encerrado` o definiendo una fecha ISO 8601).
+- **PIX con QR Code en "Quero doar" (WEB-037):** al pulsar *Quero doar* en *Doação Livre* (`index.html`) o *Quero doar via PIX* en `dia-de-doar.html` se abre el modal con el QR Code y la clave CNPJ `58.981.530/0001-48` copiables.
+- **Formulario "Quero fazer parte" solo por e-mail (WEB-039, WEB-040):** retirada la opción de envío por WhatsApp en `index.html`; envío directo por e-mail vía Web3Forms (`contato.aflor@gmail.com`).
 
 ## En el proyecto JardimCiranda
 - [ ] Añadir el enlace de vuelta a AFLOR en el `index.html` de JardimCiranda, en la primera columna del footer, después del párrafo descriptivo:
