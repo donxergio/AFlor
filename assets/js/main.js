@@ -41,13 +41,14 @@
     $$('[data-jardim-link]').forEach(function (a) { a.href = jardimUrl; });
   }
 
-  /* ---------- Campanha Dia de Doar (temporária; data em config.js → diaDeDoar.encerraEm) ----------
-     Tudo que tem [data-dia-de-doar] nasce oculto no HTML e só aparece ANTES da data de encerramento.
-     Depois dela, os elementos são removidos do DOM e [data-dia-de-doar-encerrado] é exibido.
+  /* ---------- Campanha Dia de Doar (data opcional em config.js → diaDeDoar.encerraEm) ----------
+     Quando encerraEm está vazio (''), a campanha permanece ativa; quando há data, tudo que tem
+     [data-dia-de-doar] aparece antes dela e depois é removido do DOM exibindo [data-dia-de-doar-encerrado].
      Teste do estado encerrado: acrescente ?simular=encerrado à URL. */
   var ddd = CFG.diaDeDoar || {};
-  var dddEnd = Date.parse(ddd.encerraEm || '');
-  var dddActive = isFinite(dddEnd) && Date.now() < dddEnd &&
+  var dddEndRaw = String(ddd.encerraEm || '').trim();
+  var dddEnd = dddEndRaw ? Date.parse(dddEndRaw) : NaN;
+  var dddActive = (!dddEndRaw || (isFinite(dddEnd) && Date.now() < dddEnd)) &&
     !/[?&]simular=encerrado(&|$)/.test(window.location.search);
 
   $$('[data-dia-de-doar]').forEach(function (el) {
@@ -309,99 +310,104 @@
     });
   }
 
-  if (dddActive) {
-    // QR Code PIX: só imagens locais (img-src 'self' na CSP)
-    var qrSrc = String(ddd.pixQr || '');
-    if (localImgRe.test(qrSrc)) {
-      $$('[data-pix-qr]').forEach(function (qrBox) {
-        var qrImg = doc.createElement('img');
-        qrImg.src = qrSrc;
-        qrImg.width = 260;
-        qrImg.height = 260;
-        qrImg.alt = 'QR Code PIX para doar à AFLOR';
-        qrImg.decoding = 'async';
-        qrBox.textContent = '';
-        qrBox.appendChild(qrImg);
-        qrBox.classList.add('is-ready');
-      });
-    }
+  // QR Code PIX, chave copiável e modal sob demanda (usados em dia-de-doar.html e index.html)
+  var qrSrc = String(ddd.pixQr || '');
+  if (localImgRe.test(qrSrc)) {
+    $$('[data-pix-qr]').forEach(function (qrBox) {
+      var qrImg = doc.createElement('img');
+      qrImg.src = qrSrc;
+      qrImg.width = 260;
+      qrImg.height = 260;
+      qrImg.alt = 'QR Code PIX para doar à AFLOR';
+      qrImg.decoding = 'async';
+      qrBox.textContent = '';
+      qrBox.appendChild(qrImg);
+      qrBox.classList.add('is-ready');
+    });
+  }
 
-    // Chave PIX em texto + botão copiar
-    var pixKey = String(ddd.pixChave || '').trim().slice(0, 120);
-    if (pixKey) {
-      $$('[data-pix-chave]').forEach(function (keyBox) {
-        var keyValue = $('[data-pix-chave-valor]', keyBox);
-        if (keyValue) keyValue.textContent = pixKey;
-        keyBox.hidden = false;
-        var copyBtn = $('[data-pix-copiar]', keyBox);
-        if (copyBtn && navigator.clipboard) {
-          copyBtn.addEventListener('click', function () {
-            navigator.clipboard.writeText(pixKey).then(function () {
-              copyBtn.textContent = 'Chave copiada ✓';
-              window.setTimeout(function () { copyBtn.textContent = 'Copiar chave'; }, 2500);
-            });
+  // Chave PIX em texto + botão copiar
+  var pixKey = String(ddd.pixChave || '').trim().slice(0, 120);
+  if (pixKey) {
+    $$('[data-pix-chave]').forEach(function (keyBox) {
+      var keyValue = $('[data-pix-chave-valor]', keyBox);
+      if (keyValue) keyValue.textContent = pixKey;
+      keyBox.hidden = false;
+      var copyBtn = $('[data-pix-copiar]', keyBox);
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', function () {
+          navigator.clipboard.writeText(pixKey).then(function () {
+            copyBtn.textContent = 'Chave copiada ✓';
+            window.setTimeout(function () { copyBtn.textContent = 'Copiar chave'; }, 2500);
           });
-        } else if (copyBtn) {
-          copyBtn.hidden = true;
-        }
-      });
-    }
-
-    if (ddd.pixFavorecido) {
-      $$('[data-pix-favorecido]').forEach(function (el) { el.textContent = String(ddd.pixFavorecido).slice(0, 140); });
-    }
-
-    // Popup do PIX sob demanda (aberto apenas ao clicar nos botões de doação)
-    var dddModal = $('[data-ddd-modal]');
-    if (dddModal) {
-      var closeBtn = $('.ddd-modal__close', dddModal);
-      var openModal = function () {
-        dddModal.hidden = false;
-        doc.body.classList.add('has-modal-open');
-        if (closeBtn) {
-          window.setTimeout(function () { closeBtn.focus(); }, 60);
-        }
-      };
-      var closeModal = function () {
-        if (dddModal.hidden) return;
-        dddModal.hidden = true;
-        doc.body.classList.remove('has-modal-open');
-      };
-
-      $$('[data-ddd-modal-open]').forEach(function (el) {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          openModal();
         });
-      });
+      } else if (copyBtn) {
+        copyBtn.hidden = true;
+      }
+    });
+  }
 
-      $$('[data-ddd-modal-close]', dddModal).forEach(function (el) {
-        el.addEventListener('click', closeModal);
-      });
+  if (ddd.pixFavorecido) {
+    $$('[data-pix-favorecido]').forEach(function (el) { el.textContent = String(ddd.pixFavorecido).slice(0, 140); });
+  }
 
-      doc.addEventListener('keydown', function (e) {
-        if (dddModal.hidden) return;
-        if (e.key === 'Escape') {
+  // Popup do PIX sob demanda (aberto apenas ao clicar nos botões de doação)
+  var dddModal = $('[data-ddd-modal]');
+  if (dddModal) {
+    var closeBtn = $('.ddd-modal__close', dddModal);
+    var lastTrigger = null;
+    var openModal = function (trigger) {
+      lastTrigger = trigger || doc.activeElement;
+      dddModal.hidden = false;
+      doc.body.classList.add('has-modal-open');
+      if (closeBtn) {
+        window.setTimeout(function () { closeBtn.focus(); }, 60);
+      }
+    };
+    var closeModal = function (restoreFocus) {
+      if (dddModal.hidden) return;
+      dddModal.hidden = true;
+      doc.body.classList.remove('has-modal-open');
+      if (restoreFocus !== false && lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    $$('[data-ddd-modal-open]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(el);
+      });
+    });
+
+    $$('[data-ddd-modal-close]', dddModal).forEach(function (el) {
+      el.addEventListener('click', function () {
+        closeModal(el.tagName !== 'A');
+      });
+    });
+
+    doc.addEventListener('keydown', function (e) {
+      if (dddModal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', dddModal)
+          .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && doc.activeElement === first) {
           e.preventDefault();
-          closeModal();
-          return;
+          last.focus();
+        } else if (!e.shiftKey && doc.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
-        if (e.key === 'Tab') {
-          var focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', dddModal)
-            .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
-          if (!focusables.length) return;
-          var first = focusables[0];
-          var last = focusables[focusables.length - 1];
-          if (e.shiftKey && doc.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && doc.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      });
-    }
+      }
+    });
   }
 
   /* ---------- Links de WhatsApp com mensagem padrão ---------- */

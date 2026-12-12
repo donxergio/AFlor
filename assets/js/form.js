@@ -23,6 +23,8 @@
   form.noValidate = true;
 
   var statusBox = document.getElementById('form-status');
+  var hasWhatsAppBtn = Boolean(form.querySelector('button[type="submit"][value="whatsapp"]'));
+  var defaultCanal = hasWhatsAppBtn ? 'whatsapp' : 'email';
   var startedAt = Date.now();
   var COOLDOWN_KEY = 'aflor-ultimo-envio';
 
@@ -323,8 +325,10 @@
     var endpoint = emailEndpoint();
     var fallbacks = [
       { href: mailtoUrl(data), label: 'Abrir no meu aplicativo de e-mail →' },
-      { href: waUrl(buildMessage(data)), label: 'Prefere? Envie pelo WhatsApp →' },
     ];
+    if (hasWhatsAppBtn) {
+      fallbacks.push({ href: waUrl(buildMessage(data)), label: 'Prefere? Envie pelo WhatsApp →' });
+    }
 
     if (!endpoint) {
       setStatus('err', 'O envio automático por e-mail ainda não está ativo. Você pode escrever direto para contato.aflor@gmail.com:', fallbacks);
@@ -401,8 +405,8 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    var button = event.submitter || null;
-    var canal = button && button.value === 'email' ? 'email' : 'whatsapp';
+    var button = event.submitter || form.querySelector('button[type="submit"][value="' + defaultCanal + '"]') || null;
+    var canal = button && (button.value === 'email' || button.value === 'whatsapp') ? button.value : defaultCanal;
     var data = readForm();
 
     // Honeypot: bots recebem "sucesso" silencioso e nada é enviado.
@@ -446,7 +450,7 @@
       }
     }
     if (name === 'categoria' || name === 'doacao' || name === 'motivo' || name === 'como_soube' || name === 'filhos_netos' || name === 'novidades') {
-      var errs = validate(readForm(), 'whatsapp');
+      var errs = validate(readForm(), defaultCanal);
       setFieldError(name, errs[name]);
     }
   });
@@ -457,12 +461,12 @@
     if (!el || !el.addEventListener) return;
     el.addEventListener('blur', function () {
       if (!el.value && el.type !== 'checkbox') return;
-      var errs = validate(readForm(), 'whatsapp');
+      var errs = validate(readForm(), defaultCanal);
       setFieldError(name, errs[name]);
     });
     el.addEventListener('input', function () {
       if (el.getAttribute('aria-invalid') === 'true') {
-        var errs = validate(readForm(), 'whatsapp');
+        var errs = validate(readForm(), defaultCanal);
         setFieldError(name, errs[name]);
       }
     });

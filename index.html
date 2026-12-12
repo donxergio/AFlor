@@ -60,10 +60,10 @@
     imagesrcset="assets/img/maos-semeando-640.webp 640w, assets/img/maos-semeando-1280.webp 1280w"
     imagesizes="(max-width: 900px) 90vw, 560px" fetchpriority="high">
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
-  <script src="assets/js/config.js?v=3" defer></script>
-  <script src="assets/js/main.js?v=3" defer></script>
-  <script src="assets/js/form.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <script src="assets/js/config.js?v=10" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/form.js?v=7" defer></script>
 
   <!-- Dados estruturados (Schema.org) — bloco de dados, não é executado pelo navegador -->
   <script type="application/ld+json">
@@ -299,6 +299,13 @@
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
       <path d="M12 5v14M5 12h14" />
     </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="6" height="6" rx="1.2" />
+      <rect x="14.5" y="3.5" width="6" height="6" rx="1.2" />
+      <rect x="3.5" y="14.5" width="6" height="6" rx="1.2" />
+      <path d="M14.5 14.5h2.5v2.5M20.5 14.5v0M14.5 20.5h6v-3" />
+    </symbol>
     <symbol id="i-wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
       <path d="M0 46c120-26 240-38 360-30s240 40 360 46 240-18 360-30 240-6 360 10V90H0Z" />
     </symbol>
@@ -346,8 +353,8 @@
           <li><a href="#transparencia">Transparência</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
-        <!-- Campanha temporária: visível só até a data de config.js (diaDeDoar.encerraEm). Oculto por padrão. -->
-        <a class="btn btn--sm btn--doar" href="dia-de-doar.html" id="nav-dia-de-doar" data-dia-de-doar hidden>
+        <!-- Link da Página de Doar (controlado por config.js → diaDeDoar.encerraEm; vazio = sempre visível). -->
+        <a class="btn btn--sm btn--doar" href="dia-de-doar.html" id="nav-dia-de-doar" data-dia-de-doar>
           <svg aria-hidden="true">
             <use href="#i-gift" />
           </svg>Dia de Doar
@@ -1080,12 +1087,12 @@
               <h3>Doação Livre</h3>
               <p>Contribua com o valor e a frequência que fizerem sentido para você — pontual ou periódica. Os recursos
                 captados viabilizam os objetivos institucionais da AFLOR.</p>
-              <!-- 💡 Quando houver chave PIX/dados bancários oficiais, inclua-os aqui. -->
               <p class="give-card__note">Quem doa periodicamente pode se associar como Entusiasta (categoria d).</p>
-              <a class="btn btn--sm" href="#formulario" data-motivo="doacao" data-doacao="livre"
-                id="cta-doacao-livre">Quero doar <svg aria-hidden="true">
-                  <use href="#i-arrow" />
-                </svg></a>
+              <a class="btn btn--sm" href="#formulario" data-ddd-modal-open id="cta-doacao-livre">
+                <svg aria-hidden="true">
+                  <use href="#i-qr" />
+                </svg>Quero doar
+              </a>
             </article>
 
             <article class="give-card give-card--volunteer reveal d2" id="voluntariado">
@@ -1123,11 +1130,11 @@
             loading="lazy" decoding="async">
           <p class="eyebrow">Formulário</p>
           <h2 id="formulario-titulo">Vamos dar as mãos?</h2>
-          <p>Conte como você quer participar. Respondemos com carinho pelo canal que você preferir.</p>
+          <p>Conte como você quer participar. Respondemos com carinho por e-mail.</p>
           <ul class="check-list" role="list">
             <li><svg aria-hidden="true">
                 <use href="#i-check" />
-              </svg>Envie pelo WhatsApp ou por e-mail (contato.aflor@gmail.com).</li>
+              </svg>Enviado por e-mail para contato.aflor@gmail.com.</li>
             <li><svg aria-hidden="true">
                 <use href="#i-check" />
               </svg>Seus dados não ficam armazenados neste site.</li>
@@ -1144,7 +1151,7 @@
           <!--
             Sem JavaScript, o formulário é enviado nativamente ao Web3Forms (fallback).
             Com JavaScript, form.js intercepta o envio: valida, sanitiza e
-            (a) abre o WhatsApp com mensagem pronta, ou (b) envia via fetch() sem recarregar.
+            envia por e-mail via fetch() sem recarregar (contato.aflor@gmail.com).
           -->
           <form id="form-faca-parte" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8"
             autocomplete="on">
@@ -1214,8 +1221,8 @@
               </div>
 
               <div class="field">
-                <label for="email">E-mail <span class="opt">(p/ envio por e-mail)</span></label>
-                <input id="email" name="email" type="email" maxlength="120" autocomplete="email"
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" required maxlength="120" autocomplete="email"
                   placeholder="voce@email.com" aria-describedby="email-erro">
                 <span class="field__error" id="email-erro" role="alert"></span>
               </div>
@@ -1242,14 +1249,8 @@
               </div>
             </div>
 
-            <div class="form-actions">
-              <button class="btn btn--whatsapp" type="submit" name="canal" value="whatsapp" id="btn-enviar-whatsapp">
-                <svg aria-hidden="true">
-                  <use href="#i-whatsapp" />
-                </svg>
-                Enviar pelo WhatsApp
-              </button>
-              <button class="btn btn--ghost" type="submit" name="canal" value="email" id="btn-enviar-email">
+            <div class="form-actions form-actions--single">
+              <button class="btn" type="submit" name="canal" value="email" id="btn-enviar-email">
                 <svg aria-hidden="true">
                   <use href="#i-mail" />
                 </svg>
@@ -1480,6 +1481,55 @@
     </svg>
     <span class="wa-float__label">Fale conosco</span>
   </a>
+
+  <!-- ===================== POPUP PIX (sob demanda ao clicar em "Quero doar") ===================== -->
+  <div class="ddd-modal" id="modal-pix-aflor" role="dialog" aria-modal="true" aria-labelledby="modal-pix-titulo"
+    aria-describedby="modal-pix-desc" data-ddd-modal hidden>
+    <div class="ddd-modal__backdrop" data-ddd-modal-close aria-hidden="true"></div>
+    <div class="ddd-modal__dialog" role="document">
+      <button type="button" class="ddd-modal__close" data-ddd-modal-close aria-label="Fechar janela de doação"
+        id="btn-fechar-modal-pix">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="eyebrow">Doação via PIX · AFLOR</p>
+      <h2 id="modal-pix-titulo">Doe pelo PIX e <em>semeie</em> conosco</h2>
+      <p class="ddd-modal__lead" id="modal-pix-desc">
+        Escaneie o QR Code no app do seu banco ou copie a chave PIX abaixo para contribuir com o valor que fizer sentido
+        para você.
+      </p>
+
+      <div class="pix-card__qr ddd-modal__qr is-ready" data-pix-qr>
+        <img src="assets/img/pix-aflor.png?v=2" width="260" height="260" alt="QR Code PIX para doar à AFLOR"
+          decoding="async">
+      </div>
+
+      <p class="pix-card__fav" data-pix-favorecido>AFLOR — Associação Pedagógica Antroposófica Ciranda das Flores</p>
+
+      <div class="pix-key ddd-modal__key" data-pix-chave hidden>
+        <span>Chave PIX (CNPJ):</span>
+        <code data-pix-chave-valor>58.981.530/0001-48</code>
+        <button type="button" class="btn btn--ghost btn--sm" data-pix-copiar id="btn-copiar-pix-modal">Copiar
+          chave</button>
+      </div>
+
+      <div class="ddd-modal__actions">
+        <a class="btn btn--sm" href="#formulario" data-motivo="doacao" data-doacao="livre" data-ddd-modal-close
+          id="cta-modal-formulario">
+          Já doei · ir para o formulário
+          <svg aria-hidden="true">
+            <use href="#i-arrow" />
+          </svg>
+        </a>
+        <button type="button" class="btn btn--ghost btn--sm" data-ddd-modal-close id="btn-modal-fechar">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Aviso de privacidade (LGPD) — exibido por main.js -->
   <div class="consent-banner" id="aviso-privacidade" role="dialog" aria-modal="false" aria-labelledby="aviso-titulo"
